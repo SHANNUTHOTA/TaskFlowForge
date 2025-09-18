@@ -31,7 +31,7 @@ export default function AdminDashboard() {
   const { user, logoutMutation } = useAuth();
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
-  const [roleFilter, setRoleFilter] = useState("");
+  const [roleFilter, setRoleFilter] = useState("all");
   const [createUserOpen, setCreateUserOpen] = useState(false);
 
   const { data: users = [], isLoading: usersLoading } = useQuery<UserType[]>({
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
   const filteredUsers = users.filter(u => {
     const matchesSearch = u.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          u.email.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesRole = !roleFilter || u.role === roleFilter;
+    const matchesRole = !roleFilter || roleFilter === "all" || u.role === roleFilter;
     return matchesSearch && matchesRole;
   });
 
@@ -380,7 +380,7 @@ export default function AdminDashboard() {
                       <SelectValue placeholder="All Roles" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Roles</SelectItem>
+                      <SelectItem value="all">All Roles</SelectItem>
                       <SelectItem value="admin">Admin</SelectItem>
                       <SelectItem value="manager">Manager</SelectItem>
                       <SelectItem value="student">Student</SelectItem>
