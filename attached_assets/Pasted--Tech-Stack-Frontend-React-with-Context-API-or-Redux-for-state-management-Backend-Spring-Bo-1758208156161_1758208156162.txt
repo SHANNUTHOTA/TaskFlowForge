@@ -1,0 +1,227 @@
+⚙️ Tech Stack:
+
+Frontend: React (with Context API or Redux for state management)
+
+Backend: Spring Boot (Java)
+
+Database: MySQL
+
+Authentication: JWT
+
+Session Storage: localStorage / sessionStorage
+
+🎯 Objective:
+
+Build a full-stack web application with role-wise separation of both frontend and backend functionalities.
+
+👥 User Roles (example):
+
+Admin
+
+Manager
+
+Student
+
+Each role must have a complete and isolated frontend + backend workflow including dashboards, accessible routes, and features.
+
+🔐 Core Features:
+
+User Registration & Login
+
+Single registration and login form for all users.
+
+Fields: name, email, password, role (select).
+
+Backend:
+
+Validate fields
+
+Hash password
+
+Store user in MySQL DB with role
+
+Login returns:
+
+JWT token
+
+User data (name, role, ID)
+
+Role-Based Access Control (RBAC)
+
+Use Context API or Redux to store { user, role, token } after login.
+
+Conditionally render:
+
+Navbar items
+
+Routes
+
+Dashboards
+
+Example:
+
+/admin/* → accessible only to Admin
+
+/manager/* → accessible to Manager (and optionally Admin)
+
+/student/* → accessible only to Student
+
+Session Management
+
+Store token, role, and user info in localStorage or sessionStorage
+
+Show user name or info after login (e.g., on navbar)
+
+Admin Panel (CRUD)
+
+Admin can perform Create, Read, Update, Delete on:
+
+Users
+
+Quizzes (or other project-specific entities)
+
+Profile Management
+
+All users can:
+
+View their profile
+
+Update basic info (name, password, etc.)
+
+Logout
+
+Clear localStorage/sessionStorage
+
+Redirect to login page
+
+Form Validation
+
+Frontend: React form validation (e.g., required fields, email format)
+
+Backend: Server-side validation and error messages
+
+Project-Specific Features
+
+Example (Quiz App):
+
+Admin: manage quizzes, manage users
+
+Manager: create/manage quizzes (no user deletion)
+
+Student: take quizzes, view scores
+
+🔄 Application Flow
+Register Page
+
+User fills in:
+
+Name
+
+Email
+
+Password
+
+Role (dropdown)
+
+Backend:
+
+Validates inputs
+
+Hashes password
+
+Saves user with role in MySQL
+
+Login Page
+
+Fields: Email + Password
+
+Backend:
+
+Validates credentials
+
+Returns JWT + role + user details
+
+Frontend After Login
+
+Save user data and token to localStorage/sessionStorage
+
+Redirect to role-specific dashboard:
+
+/admin/dashboard
+
+/manager/dashboard
+
+/student/dashboard
+
+🛡️ Route Protection
+
+Implement a PrivateRoute (HOC or wrapper) that:
+
+Checks if user is logged in (JWT token exists)
+
+Verifies role-based access for route
+
+Example:
+
+<Route path="/admin/*" element={<PrivateRoute role="ADMIN"><AdminDashboard /></PrivateRoute>} />
+
+📝 API Structure (Spring Boot)
+Authentication
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+Admin APIs
+
+GET /api/admin/users
+
+POST /api/admin/users
+
+PUT /api/admin/users/{id}
+
+DELETE /api/admin/users/{id}
+
+GET /api/admin/quizzes
+
+Manager APIs
+
+GET /api/manager/quizzes
+
+POST /api/manager/quizzes
+
+PUT /api/manager/quizzes/{id}
+
+Student APIs
+
+GET /api/student/quizzes
+
+POST /api/student/quiz/{id}/submit
+
+GET /api/student/scores
+
+🧭 Frontend Routes (React)
+
+/register → Role-based registration
+
+/login → Unified login page
+
+/admin/dashboard → Admin-only
+
+/manager/dashboard → Manager-only
+
+/student/dashboard → Student-only
+
+/profile → Shared across roles
+
+/logout → Clear storage + redirect
+
+✅ Final Notes
+
+One login & register page for all roles
+
+After login, redirect based on role
+
+Fully role-separated features and route protection
+
+Use token and role to control access on both frontend and backend
